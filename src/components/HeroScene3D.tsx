@@ -16,19 +16,19 @@ const MinimalStageRig: React.FC<{
 }> = ({ children, scrollProgress, dragAngles }) => {
   const stageRef = useRef<THREE.Group>(null);
   const { camera, size } = useThree();
-  const stageCenterX = -0.56;
+  const stageCenterX = -0.2;
   const targetLookAt = useRef(new THREE.Vector3(stageCenterX, 1.28, -0.12));
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const aspect = size.width / Math.max(size.height, 1);
 
-    // Exact frustum fit so +10% El Primo's outer elbow (-4.48m) to Golem's outer arm (+3.34m) fits cleanly
-    const neededHalfWidth = 4.3;
+    // Exact frustum fit from El Primo (-4.48m) on the left to shifted Golem (+4.08m) on the right
+    const neededHalfWidth = 4.66;
     const vFovRad = THREE.MathUtils.degToRad(26);
     const hHalfTan = Math.tan(vFovRad / 2) * aspect;
     const minHorizontalFitZ = neededHalfWidth / Math.max(hHalfTan, 0.24);
-    const baseZ = Math.max(7.15, minHorizontalFitZ);
+    const baseZ = Math.max(7.45, minHorizontalFitZ);
 
     // Subtle, calm 3D camera parallax on pointer move + smooth 3D dolly on scroll
     const pointerX = state.pointer.x * 0.36;
@@ -102,7 +102,7 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [-0.56, 1.3, 7.15], fov: 26, near: 0.1, far: 30 }}
+        camera={{ position: [-0.2, 1.3, 7.45], fov: 26, near: 0.1, far: 30 }}
         gl={{
           antialias: true,
           alpha: true,
@@ -122,8 +122,8 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
           shadow-mapSize-height={2048}
           shadow-camera-near={0.5}
           shadow-camera-far={20}
-          shadow-camera-left={-6.0}
-          shadow-camera-right={5.2}
+          shadow-camera-left={-6.2}
+          shadow-camera-right={5.8}
           shadow-camera-top={4.2}
           shadow-camera-bottom={-0.6}
           shadow-bias={-0.0004}
@@ -133,9 +133,9 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
           <MinimalStageRig scrollProgress={scrollProgress} dragAngles={dragAngles}>
             {/* Invisible Pure-White Ground Plane Catching Subtle Studio Floor Contact Shadows */}
             <ContactShadows
-              position={[-0.56, 0.001, -0.12]}
+              position={[-0.2, 0.001, -0.12]}
               opacity={0.34}
-              scale={12.3}
+              scale={13.2}
               blur={2.4}
               far={3.0}
               resolution={512}

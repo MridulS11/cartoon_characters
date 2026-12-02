@@ -2,6 +2,7 @@ import React, { useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame, useLoader } from '@react-three/fiber';
 import type { SquadCharacterConfig, RigidArmConfig } from '../data/squadData';
+import { PocoMusicNotes3D } from './PocoMusicNotes3D';
 
 interface Character3DMeshProps {
   character: SquadCharacterConfig;
@@ -199,6 +200,9 @@ export const Character3DMesh: React.FC<Character3DMeshProps> = ({ character }) =
           meshCenterY={meshCenterY}
         />
       )}
+
+      {/* Colorful 3D musical notes flowing from CCTV Poco's guitar */}
+      {character.emitMusicNotes && <PocoMusicNotes3D />}
 
       {/* Soft Hair-Contact Shadow Beneath Togepi's Eggshell So It Visually Sits On Bitmoji's Head */}
       {character.seatedOnHead && headShadowTex && (

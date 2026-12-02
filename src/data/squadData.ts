@@ -41,6 +41,8 @@ export interface SquadCharacterConfig {
   seatedOnHead?: boolean;
   /** Optional translucency (0..1) for ghostly characters like Polterpup */
   opacity?: number;
+  /** Emits colorful 3D musical notes flowing from instrument soundhole */
+  emitMusicNotes?: boolean;
 }
 
 /**
@@ -51,6 +53,7 @@ export interface SquadCharacterConfig {
  * - Bitmoji:   5'8" (172.7 cm)
  * - Zenitsu:   5'4.8" (164.5 cm)
  * - Inosuke:   5'4.5" (164.0 cm, boar-head crown to sandals)
+ * - CCTV Poco: 5'2" (158.0 cm, standing right of Zenitsu)
  * - Mario:     5'1" (155.0 cm)
  * - Polterpup: 1'9" (52.8 cm, hovering translucent between & behind Mario and Luigi's legs)
  * - Pikachu:   1'4" (40.0 cm head crown to paws, waving by Bitmoji's foot)
@@ -216,23 +219,40 @@ export const SQUAD_CHARACTERS: SquadCharacterConfig[] = [
     meshWidthM: 0.839,
     meshHeightM: 1.684,
     soleOffsetM: -0.02,
-    position: [1.14, 0, -0.04],
+    position: [0.92, 0, -0.04],
     rotationY: -0.07,
     textureUrl: '/characters/zenitsu.png',
     depthUrl: '/characters/zenitsu_depth.png',
     normalUrl: '/characters/zenitsu_normal.png',
   },
   {
+    id: 'cctv_poco',
+    name: 'CCTV Poco',
+    canonicalHeightCm: 158.0,
+    canonicalHeightLabel: `5'2"`,
+    // cctv_poco.png (840x1024, aspect 0.8203): crown-to-sole = 0.977539 -> meshHeight = 1.580 / 0.977539 = 1.6163m
+    meshWidthM: 1.326,
+    meshHeightM: 1.616,
+    soleOffsetM: -0.017,
+    // Closer to Bitmoji while increasing gap from Zenitsu by ~10% (1.06m -> 1.16m)
+    position: [2.08, 0, -0.12],
+    rotationY: -0.1,
+    emitMusicNotes: true,
+    textureUrl: '/characters/cctv_poco.png?v=1',
+    depthUrl: '/characters/cctv_poco_depth.png?v=1',
+    normalUrl: '/characters/cctv_poco_normal.png?v=1',
+  },
+  {
     id: 'golem',
     name: 'Golem & Skeletons',
-    canonicalHeightCm: 244.0,
+    canonicalHeightCm: 219.0,
     canonicalHeightLabel: `8'0"`,
     // golem.png (901x887): +15% larger (2.533 -> 2.913m wide, 2.494 -> 2.868m tall)
     meshWidthM: 2.913,
     meshHeightM: 2.868,
     soleOffsetM: -0.039,
-    // Positioned in 3D depth behind & to the right of Zenitsu so Zenitsu parallaxes cleanly in front!
-    position: [1.88, 0, -0.44],
+    // Shifted right behind Zenitsu & CCTV Poco so both Skeletons & Golem face remain clear
+    position: [2.58, 0, -0.44],
     rotationY: -0.06,
     textureUrl: '/characters/golem.png',
     depthUrl: '/characters/golem_depth.png',
