@@ -16,14 +16,14 @@ const MinimalStageRig: React.FC<{
 }> = ({ children, scrollProgress, dragAngles }) => {
   const stageRef = useRef<THREE.Group>(null);
   const { camera, size } = useThree();
-  const stageCenterX = -0.2;
-  const targetLookAt = useRef(new THREE.Vector3(stageCenterX, 1.28, -0.12));
+  const stageCenterX = -0.24;
+  const targetLookAt = useRef(new THREE.Vector3(stageCenterX, 1.38, -0.13));
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const aspect = size.width / Math.max(size.height, 1);
 
-    // Exact frustum fit from El Primo (-4.48m) on the left to shifted Golem (+4.08m) on the right
+    // Exact frustum fit from El Primo (-4.92m) on the left to Golem (+4.44m) on the right
     const neededHalfWidth = 4.66;
     const vFovRad = THREE.MathUtils.degToRad(26);
     const hHalfTan = Math.tan(vFovRad / 2) * aspect;
@@ -35,7 +35,7 @@ const MinimalStageRig: React.FC<{
     const pointerY = state.pointer.y * 0.14;
 
     const desiredX = stageCenterX + pointerX;
-    const desiredY = 1.3 + pointerY + scrollProgress * 0.35;
+    const desiredY = 1.4 + pointerY + scrollProgress * 0.35;
     const desiredZ = baseZ - scrollProgress * 0.7;
 
     camera.position.x = THREE.MathUtils.lerp(camera.position.x, desiredX, dt * 4);
@@ -43,7 +43,7 @@ const MinimalStageRig: React.FC<{
     camera.position.z = THREE.MathUtils.lerp(camera.position.z, desiredZ, dt * 4);
 
     targetLookAt.current.lerp(
-      new THREE.Vector3(stageCenterX, 1.28 - scrollProgress * 0.25, -0.12),
+      new THREE.Vector3(stageCenterX, 1.38 - scrollProgress * 0.25, -0.13),
       dt * 5
     );
     camera.lookAt(targetLookAt.current);
@@ -102,7 +102,7 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
       <Canvas
         shadows
         dpr={[1, 2]}
-        camera={{ position: [-0.2, 1.3, 7.45], fov: 26, near: 0.1, far: 30 }}
+        camera={{ position: [-0.24, 1.4, 7.45], fov: 26, near: 0.1, far: 30 }}
         gl={{
           antialias: true,
           alpha: true,
@@ -122,9 +122,9 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
           shadow-mapSize-height={2048}
           shadow-camera-near={0.5}
           shadow-camera-far={20}
-          shadow-camera-left={-6.2}
-          shadow-camera-right={5.8}
-          shadow-camera-top={4.2}
+          shadow-camera-left={-6.8}
+          shadow-camera-right={6.4}
+          shadow-camera-top={4.6}
           shadow-camera-bottom={-0.6}
           shadow-bias={-0.0004}
         />
@@ -133,11 +133,11 @@ export const HeroScene3D: React.FC<HeroSceneProps> = ({ scrollProgress }) => {
           <MinimalStageRig scrollProgress={scrollProgress} dragAngles={dragAngles}>
             {/* Invisible Pure-White Ground Plane Catching Subtle Studio Floor Contact Shadows */}
             <ContactShadows
-              position={[-0.2, 0.001, -0.12]}
+              position={[-0.24, 0.001, -0.13]}
               opacity={0.34}
-              scale={13.2}
+              scale={14.5}
               blur={2.4}
-              far={3.0}
+              far={3.3}
               resolution={512}
               color="#334155"
             />

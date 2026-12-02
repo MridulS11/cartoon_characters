@@ -176,9 +176,9 @@ export const PocoMusicNotes3D: React.FC = () => {
   );
 
   return (
-    <group>
+    <group scale={1.1}>
       {/* Localized glossy highlight light to give glass notes crisp specular glints without altering scene lighting */}
-      <pointLight position={[0.85, 1.15, 0.75]} intensity={1.1} distance={2.6} color="#ffffff" />
+      <pointLight position={[0.85, 1.15, 0.75]} intensity={1.1} distance={2.86} color="#ffffff" />
       {NOTE_SPECS.map((spec) => (
         <FlowingMusicNote
           key={spec.id}

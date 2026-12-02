@@ -69,7 +69,7 @@ const RigidWavingArm3D: React.FC<{
   });
 
   return (
-    <group ref={pivotGroupRef} position={[pivotLocalX, pivotLocalY, -0.008]}>
+    <group ref={pivotGroupRef} position={[pivotLocalX, pivotLocalY, -0.009]}>
       {/* Offset mesh back by (-pivotLocalX, -(pivotLocalY - meshCenterY)) so it aligns 1:1 at 0 deg */}
       <mesh position={[-pivotLocalX, meshCenterY - pivotLocalY, 0]} castShadow>
         <planeGeometry args={[meshWidthM, meshHeightM, 24, 32]} />
@@ -78,8 +78,8 @@ const RigidWavingArm3D: React.FC<{
           normalMap={normalTex}
           normalScale={new THREE.Vector2(0.42, 0.42)}
           displacementMap={depthTex}
-          displacementScale={0.022}
-          displacementBias={-0.004}
+          displacementScale={0.024}
+          displacementBias={-0.0044}
           emissive="#ffffff"
           emissiveMap={colorTex}
           emissiveIntensity={0.28}
@@ -160,8 +160,8 @@ export const Character3DMesh: React.FC<Character3DMeshProps> = ({ character }) =
           normalMap={normalTex}
           normalScale={new THREE.Vector2(0.45, 0.45)}
           displacementMap={depthTex}
-          displacementScale={Math.min(0.06, character.meshWidthM * 0.065)}
-          displacementBias={-0.01}
+          displacementScale={Math.min(0.066, character.meshWidthM * 0.065)}
+          displacementBias={-0.011}
           emissive="#ffffff"
           emissiveMap={colorTex}
           emissiveIntensity={0.28}
@@ -177,7 +177,7 @@ export const Character3DMesh: React.FC<Character3DMeshProps> = ({ character }) =
 
       {/* Subtle 3D Extruded Vinyl Depth Rim for clean side-angle parallax (opaque characters only) */}
       {!isTranslucent && (
-        <mesh position={[0, meshCenterY, -0.016]}>
+        <mesh position={[0, meshCenterY, -0.018]}>
           <planeGeometry args={[character.meshWidthM * 0.996, character.meshHeightM * 0.996, 16, 24]} />
           <meshStandardMaterial
             map={colorTex}
@@ -206,8 +206,8 @@ export const Character3DMesh: React.FC<Character3DMeshProps> = ({ character }) =
 
       {/* Soft Hair-Contact Shadow Beneath Togepi's Eggshell So It Visually Sits On Bitmoji's Head */}
       {character.seatedOnHead && headShadowTex && (
-        <mesh position={[0, 0.028, -0.018]}>
-          <planeGeometry args={[0.25, 0.095]} />
+        <mesh position={[0, 0.031, -0.02]}>
+          <planeGeometry args={[0.275, 0.105]} />
           <meshBasicMaterial
             map={headShadowTex}
             transparent
